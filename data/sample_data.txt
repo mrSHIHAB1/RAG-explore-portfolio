@@ -1,0 +1,64 @@
+RAG SYSTEM - M.R. SHIHAB'S PERSONAL WEBSITE
+
+=== DATA SOURCE ===
+This RAG system dynamically loads content from: https://www.mrshihab.xyz/
+
+The notebook automatically fetches and processes the website content using WebBaseLoader,
+so this file serves as a reference template. For production use, the system pulls live data
+from the specified URL.
+
+=== SYSTEM COMPONENTS ===
+
+1. DATA LOADING
+   - Tool: WebBaseLoader (LangChain)
+   - Source: https://www.mrshihab.xyz/
+   - Format: HTML → Text documents
+
+2. TEXT PROCESSING
+   - Tool: RecursiveCharacterTextSplitter
+   - Chunk Size: 100 characters
+   - Overlap: 0 characters
+
+3. EMBEDDINGS
+   - Model: all-MiniLM-L6-v2 (SentenceTransformers)
+   - Dimension: 384
+   - Vector DB: ChromaDB Cloud
+
+4. RETRIEVAL
+   - Method: Semantic similarity search
+   - Top K: Variable (default 4)
+   - Score Threshold: Configurable
+
+5. GENERATION
+   - LLM: openai/gpt-oss-120b:free (via OpenRouter)
+   - Temperature: 0 (deterministic)
+   - Framework: LangChain Expression Language (LCEL)
+
+=== EXAMPLE QUERIES ===
+
+1. "What are M.R. SHIHAB's main focus areas?"
+2. "Describe the projects mentioned on the website"
+3. "What technologies does M.R. SHIHAB use?"
+4. "Tell me about the experience and background"
+
+=== CONFIGURATION PARAMETERS ===
+
+Chunk Size: 100 characters
+Chunk Overlap: 0 characters
+Embedding Model: all-MiniLM-L6-v2
+LLM Model: openai/gpt-oss-120b:free
+Temperature: 0
+Collection Name: my_documents_collection
+
+=== CHROMADB CLOUD SETUP ===
+
+API Key: ck-5oQubBHJ4AccQePk1Qavu5PqtU7de92wgJxL7cxvsvMA
+Tenant ID: b039c695-09dd-450e-969e-0699d78b4cbf
+Database: rag
+Collection: my_documents_collection
+
+=== OPENROUTER API SETUP ===
+
+API Key: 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
+Base URL: https://openrouter.ai/api/v1
+Model: openai/gpt-oss-120b:free
